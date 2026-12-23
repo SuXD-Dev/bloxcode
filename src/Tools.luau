@@ -133,7 +133,7 @@ add({
 add({
 	name = "game_info",
 	description = "Return info about the running game: place id, job id, players, executor.",
-	parameters = { type = "object", properties = {} },
+	parameters = { type = "object" },
 	run = function()
 		local players = #game:GetService("Players"):GetPlayers()
 		local executor = (typeof(getexecutorname) == "function") and getexecutorname() or "unknown"

@@ -92,7 +92,8 @@ function BloxCode.prompt(text: string): string?
 	for _ = 1, config.maxSteps do
 		local ok, decoded = callModel()
 		if not ok then
-			warn("[BloxCode] request failed: " .. tostring(decoded))
+			local detail = typeof(decoded) == "table" and Http.encode(decoded) or tostring(decoded)
+			warn("[BloxCode] request failed: " .. detail)
 			return nil
 		end
 		local choice = decoded and decoded.choices and decoded.choices[1]
