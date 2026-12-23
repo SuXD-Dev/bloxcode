@@ -1,5 +1,7 @@
 # BloxCode
 
+> A Luau port of [OpenCode](https://github.com/sst/opencode) for Roblox executors - same agent design (tools, sessions, system prompt), rewritten in Luau. Credits to SST Inc. and the OpenCode contributors (MIT), see NOTICE.
+
 An OpenCode-style AI coding agent for Luau/Roblox, written in Luau and running inside Roblox script executors.
 
 BloxCode lets you talk to an LLM from inside the executor and lets the model work on real files and on the live game:

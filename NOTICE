@@ -1,0 +1,14 @@
+BloxCode
+Copyright (c) 2026 BloxCode contributors
+
+This project is a Luau port based on the design of OpenCode:
+  OpenCode - https://github.com/sst/opencode
+  Copyright (c) SST Inc. and OpenCode contributors
+  Licensed under the MIT License.
+
+The system prompt, tool set (read/write/edit/glob/grep/bash/todo), session
+concepts and configuration approach follow OpenCode's architecture, adapted
+to run inside a Roblox script executor written in Luau.
+
+OpenCode's MIT license text is reproduced in the LICENSE file of this repo
+alongside BloxCode's own MIT license.

@@ -24,6 +24,7 @@ local config = {
 	baseUrl = "https://api.openai.com/v1",
 	model = "gpt-4o-mini",
 	maxSteps = 12,
+	contextLimit = 24000,
 	temperature = 0.2,
 	workspace = "BloxCode",
 	system = "",
@@ -94,6 +95,60 @@ local function callModel(): (boolean, any)
 	})
 end
 
+--- Summarizes older messages with the model when context is over budget.
+function BloxCode.compact(): boolean
+	local msgs = ctx:messages()
+	if #msgs < 6 then
+		return false
+	end
+	local keep = 4
+	local old = {}
+	for i = 2, #msgs - keep do
+		table.insert(old, msgs[i])
+	end
+	if #old == 0 then
+		return false
+	end
+	local req = {
+		model = config.model,
+		temperature = 0.1,
+		messages = {
+			{
+				role = "system",
+				content = "Summarize this coding-agent conversation so it can continue with less context. Keep decisions, file paths, errors and open tasks. Max 300 words.",
+			},
+			{ role = "user", content = string.sub(Http.encode(old), 1, 40000) },
+		},
+	}
+	local ok, decoded = Http.json({
+		url = config.baseUrl .. "/chat/completions",
+		method = "POST",
+		headers = { Authorization = "Bearer " .. config.apiKey },
+		body = Http.encode(req),
+	})
+	if not ok then
+		return false
+	end
+	local message = decoded and decoded.choices and decoded.choices[1] and decoded.choices[1].message
+	local summary = message and message.content
+	if not summary then
+		return false
+	end
+	local recent = {}
+	for i = #msgs - keep + 1, #msgs do
+		table.insert(recent, msgs[i])
+	end
+	local system = msgs[1]
+	ctx:reset()
+	ctx:add("system", system.content)
+	ctx:add("user", "[Previous conversation summary]\n" .. tostring(summary))
+	for _, m in ipairs(recent) do
+		table.insert(ctx:messages(), m)
+	end
+	emit("tool", "compact", "context summarized")
+	return true
+end
+
 local function firstLine(text: string): string
 	local line = string.match(text, "^[^\n]*") or text
 	if #line > 160 then
@@ -108,6 +163,9 @@ function BloxCode.prompt(text: string): string?
 		ctx:add("system", systemMessage())
 	end
 	refreshSystem()
+	if ctx:chars() > config.contextLimit then
+		BloxCode.compact()
+	end
 	ctx:add("user", text)
 	emit("user", text)
 
