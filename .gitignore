@@ -1,0 +1,6 @@
+*.luac
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+dist/
