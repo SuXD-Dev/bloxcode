@@ -44,6 +44,22 @@ Inside the executor command bar, `BloxCode.prompt(...)` runs the whole agent loo
 | `run_luau` | execute Luau in the game with `loadstring` |
 | `game_info` | place id, job id, player count, executor name |
 
+## GUI, memory and context
+
+`BloxCode.openUI()` opens an in-game window (CoreGui via `gethui`) with a transcript, an input box and a status line.
+
+Slash commands in the input box:
+
+| Command | Effect |
+| --- | --- |
+| `/reset` | clears the conversation |
+| `/save` | saves the conversation to `BloxCode/session.json` |
+| `/load` | restores the saved conversation |
+| `/remember <text>` | appends a fact to `BloxCode/memory.md` |
+| `/status` | model and context usage |
+
+Context is kept under a character budget (`Context` module): oldest messages are dropped once `maxChars` is exceeded, and the long-term memory file is injected into the system prompt on every turn.
+
 ## Config
 
 ```lua

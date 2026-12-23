@@ -6,7 +6,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src")
 DIST = os.path.join(ROOT, "dist")
-FILES = ["Http", "Tools", "Prompt", "BloxCode"]
+FILES = ["Http", "Tools", "Prompt", "Context", "UI", "BloxCode"]
 
 
 def strip_requires(text: str) -> str:
